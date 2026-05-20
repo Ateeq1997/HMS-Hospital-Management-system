@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CareAxis HMS
 
-## Getting Started
+Hospital Management System built with Next.js, TypeScript, Tailwind CSS, Framer Motion, and local backend auth APIs.
 
-First, run the development server:
+## Local Development
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Create local env file from template:
+
+```bash
+copy .env.example .env.local
+```
+
+3. Start the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 (or the port shown in terminal).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local Backend Auth
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This app uses local Next.js API routes and signed cookie sessions:
 
-## Learn More
+- `POST /api/auth/login`
+- `POST /api/auth/logout`
+- `GET /api/auth/me`
 
-To learn more about Next.js, take a look at the following resources:
+Dashboard access is protected server-side in `src/app/dashboard/page.tsx`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Vercel Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Files included for Vercel:
 
-## Deploy on Vercel
+- `vercel.json`
+- `.vercelignore`
+- `.env.example`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Required Environment Variable
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set this in Vercel Project Settings > Environment Variables:
+
+- `AUTH_SECRET`: long random secret used to sign auth cookies.
+
+Example value generation (PowerShell):
+
+```powershell
+[guid]::NewGuid().ToString("N") + [guid]::NewGuid().ToString("N")
+```
+
+### Deploy Steps
+
+1. Push this project to GitHub.
+2. Import the repository into Vercel.
+3. Add `AUTH_SECRET` in Vercel environment variables.
+4. Deploy.
+
+## Demo Credentials
+
+- admin@careaxis.local / admin123
+- doctor@careaxis.local / doctor123
+- nurse@careaxis.local / nurse123
+- reception@careaxis.local / reception123

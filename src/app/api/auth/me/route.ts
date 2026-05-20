@@ -1,0 +1,15 @@
+import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
+import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
+
+export async function GET() {
+  const store = await cookies();
+  const token = store.get(SESSION_COOKIE)?.value;
+  const user = verifySessionToken(token);
+
+  if (!user) {
+    return NextResponse.json({ authenticated: false }, { status: 401 });
+  }
+
+  return NextResponse.json({ authenticated: true, user });
+}

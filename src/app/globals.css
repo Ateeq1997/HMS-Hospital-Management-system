@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: 203 45% 98%;
+  --foreground: 208 45% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 208 45% 12%;
+  --muted: 200 30% 94%;
+  --muted-foreground: 210 20% 35%;
+  --border: 205 28% 86%;
+  --primary: 190 85% 36%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 201 54% 93%;
+  --secondary-foreground: 208 45% 16%;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-space-grotesk);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --background: 216 46% 8%;
+  --foreground: 198 32% 92%;
+  --card: 216 38% 11%;
+  --card-foreground: 198 32% 92%;
+  --muted: 216 22% 17%;
+  --muted-foreground: 200 16% 72%;
+  --border: 218 20% 23%;
+  --primary: 189 84% 58%;
+  --primary-foreground: 210 20% 10%;
+  --secondary: 217 24% 18%;
+  --secondary-foreground: 198 32% 92%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-manrope), sans-serif;
+  background-image:
+    radial-gradient(circle at 10% 10%, hsl(var(--primary) / 0.16), transparent 35%),
+    radial-gradient(circle at 90% 20%, hsl(191 90% 52% / 0.12), transparent 32%),
+    linear-gradient(180deg, hsl(var(--background)), hsl(var(--background)));
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-space-grotesk), sans-serif;
 }
